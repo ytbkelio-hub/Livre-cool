@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Du Rien à l'Or - Version Bande Dessinée</title>
+<style>
+body {
+    margin: 0;
+    font-family: 'Comic Sans MS', cursive, sans-serif;
+    background: linear-gradient(to bottom, #f9d976, #f39f86);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+h1 {
+    margin-top: 20px;
+}
+
+#book {
+    width: 900px;
+    height: 500px;
+    position: relative;
+    overflow: hidden;
+    background: white;
+    border: 6px solid black;
+    border-radius: 15px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+    margin-top: 20px;
+}
+
+.page {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    padding: 30px;
+    box-sizing: border-box;
+    display: none;
+    animation: slide 0.6s ease;
+}
+
+.page.active {
+    display: block;
+}
+
+@keyframes slide {
+    from { transform: translateX(100%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+
+.panel {
+    border: 4px solid black;
+    border-radius: 20px;
+    padding: 15px;
+    margin-bottom: 15px;
+    background: #ffffff;
+    box-shadow: 4px 4px 0 black;
+}
+
+.bubble {
+    display: inline-block;
+    padding: 10px 15px;
+    border-radius: 20px;
+    background: #fff;
+    border: 3px solid black;
+    position: relative;
+    margin-top: 10px;
+}
+
+.bubble:after {
+    content: '';
+    position: absolute;
+    bottom: -15px;
+    left: 20px;
+    border-width: 15px 10px 0;
+    border-style: solid;
+    border-color: black transparent transparent;
+}
+
+.controls {
+    margin: 20px;
+}
+
+button {
+    padding: 12px 25px;
+    font-size: 16px;
+    border-radius: 10px;
+    border: 3px solid black;
+    background: #4CAF50;
+    color: white;
+    cursor: pointer;
+    margin: 0 10px;
+}
+
+button:hover {
+    background: #45a049;
+}
+</style>
+</head>
+<body>
+
+<h1>Du Rien à l'Or - Bande Dessinée</h1>
+
+<div id="book">
+
+<div class="page active">
+    <div class="panel">
+        <h2>Page 1</h2>
+        <p>Elias vit dans une petite maison fragile.</p>
+        <div class="bubble">"Un jour, je deviendrai riche."</div>
+    </div>
+</div>
+
+<div class="page">
+    <div class="panel">
+        <h2>Page 2</h2>
+        <p>À l'école, il est moqué pour ses vêtements simples.</p>
+        <div class="bubble">"Ils rient aujourd'hui... mais demain ?"</div>
+    </div>
+</div>
+
+<div class="page">
+    <div class="panel">
+        <h2>Page 3</h2>
+        <p>Il lit chaque soir à la bougie pour apprendre.</p>
+        <div class="bubble">"Le savoir est ma richesse."</div>
+    </div>
+</div>
+
+<div class="page">
+    <div class="panel">
+        <h2>Page 4</h2>
+        <p>Il invente un système pour aider les fermiers.</p>
+        <div class="bubble">"Je peux résoudre ce problème !"</div>
+    </div>
+</div>
+
+<div class="page">
+    <div class="panel">
+        <h2>Page 5</h2>
+        <p>Son invention fonctionne. Il gagne ses premières pièces.</p>
+        <div class="bubble">"Ce n'est que le début."</div>
+    </div>
+</div>
+
+<div class="page">
+    <div class="panel">
+        <h2>Page 6</h2>
+        <p>Les villages voisins s'intéressent à lui.</p>
+        <div class="bubble">"Mon idée voyage plus loin que moi."</div>
+    </div>
+</div>
+
+<div class="page">
+    <div class="panel">
+        <h2>Page 7</h2>
+        <p>Un marchand propose un partenariat.</p>
+        <div class="bubble">"Je garde le contrôle."</div>
+    </div>
+</div>
+
+<div class="page">
+    <div class="panel">
+        <h2>Page 8</h2>
+        <p>Les commandes explosent.</p>
+        <div class="bubble">"Je dois apprendre vite."</div>
+    </div>
+</div>
+
+<div class="page">
+    <div class="panel">
+        <h2>Page 9</h2>
+        <p>Il améliore la maison de sa mère.</p>
+        <div class="bubble">"Maman, plus jamais la pauvreté."</div>
+    </div>
+</div>
+
+<div class="page">
+    <div class="panel">
+        <h2>Page 10</h2>
+        <p>Il devient immensément riche en peu de temps.</p>
+        <div class="bubble">"Le rêve est devenu réalité."</div>
+    </div>
+</div>
+
+</div>
+
+<div class="controls">
+    <button onclick="prevPage()">⬅ Page précédente</button>
+    <button onclick="nextPage()">Page suivante ➡</button>
+</div>
+
+<script>
+let currentPage = 0;
+const pages = document.querySelectorAll('.page');
+
+function showPage(index) {
+    pages.forEach(page => page.classList.remove('active'));
+    pages[index].classList.add('active');
+}
+
+function nextPage() {
+    if (currentPage < pages.length - 1) {
+        currentPage++;
+        showPage(currentPage);
+    }
+}
+
+function prevPage() {
+    if (currentPage > 0) {
+        currentPage--;
+        showPage(currentPage);
+    }
+}
+</script>
+
+</body>
+</html>
